@@ -1,1 +1,27 @@
+name: Deploy microsol-home
 
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/deploy.yml"
+      - "designieppo/microsol-home.php"
+      
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy theme file via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5                        
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./designieppo/
+          server-dir: ./
+          dangerous-clean-slate: false
