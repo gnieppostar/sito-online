@@ -114,7 +114,7 @@ $_SESSION['PRESTA']='SI';
   
      <div class="report" >
 
-                17.57
+                18.10
                        
                       <br>
             <h4><em>"Dio ci dà sempre la forza di dedicarci al nostro lavoro e ai nostri animali ogni giorno, nonostante le avversità,
