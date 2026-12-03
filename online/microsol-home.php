@@ -38,7 +38,6 @@ if ($lastloaner[0]->pubblica && file_exists( dirname( __FILE__ ) . DIRECTORY_SEP
 get_header();
 $_SESSION['PRESTA']='SI';
 ?>
-<!-- deploy-check: 730ae3e-20261203 -->
 
 
 
