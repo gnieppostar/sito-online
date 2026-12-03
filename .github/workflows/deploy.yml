@@ -6,7 +6,7 @@ on:
       - main
     paths:
       - ".github/workflows/deploy.yml"
-      - "designieppo/microsol-home.php"
+      - "online/microsol-home.php"
       
 
 jobs:
@@ -22,6 +22,6 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
-          local-dir: ./designieppo/
+          local-dir: ./online/
           server-dir: ./
           dangerous-clean-slate: false
