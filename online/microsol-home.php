@@ -346,7 +346,8 @@ $_SESSION['PRESTA']='SI';
             
               
             <?php if ($mancante > 0 ) { ?>
-                    <input type="button" class="btn btn-success" onClick='location.href="<?php echo $redirect ?>"' value="Aiuta 
+                    <input type="button" class="btn btn-success" onClick='location.href="<?php echo $redirect ?>"'
+                 value="Investi con
 					<?php echo $myrow->nomerichiedente ?>	">
             <?php } else { ?>
                 <p><br></p>
