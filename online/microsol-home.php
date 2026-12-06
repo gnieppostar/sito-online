@@ -137,14 +137,14 @@ $_SESSION['PRESTA']='SI';
           >>">Come funziona Micro Sol?</button>
          <br><br>
               
-        
-
-<h5>
-<br>Non chiediamo interesse ai nostri partner<br>
-<br>Forniamo supporto per resistere ai cambiamenti climatici.<br>
-<br>Condizioni dignitose di accesso al mercato.<br>
-<br>Promuovere la collaborazione, la solidarietà, la sobrietà.
+   <h5>
+<br><span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span> Non chiediamo interesse ai nostri partner<br>
+<br><span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span> Forniamo supporto per resistere ai cambiamenti climatici.<br>
+<br><span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span> Condizioni dignitose di accesso al mercato.<br>
+<br><span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span> Promuovere la collaborazione, la solidarietà, la sobrietà.
 <br></h5>
+     
+
 
 				
 			
