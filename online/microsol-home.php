@@ -137,12 +137,7 @@ $_SESSION['PRESTA']='SI';
           >>">Come funziona Micro Sol?</button>
          <br><br>
               
-         <button type="button" class="btn btn-info" data-toggle="tooltip" data-placement="top" title="Un piccolo imprenditore presenta una richiesta di finanziamento.   
-         Scegli di sostenere il progetto e invvii il tuo contributo. L'attività può realizzarsi grazie al tuo aiuto. Il prestito viene restituito e lo hai a disposizione 
-         sul tuo portafoglio in Micro Sol. Puoi sostenere un nuovo progetto.
-         Micro Sol mette a disposizione il denaro senza chiedere interesse.  Non è chiaro? contattaci a microsolitalia@gmail.com">Come funziona Micro Sol?</button>
-         <br><br>
-         
+        
 
 <h5>
 <br>Non chiediamo interesse ai nostri partner<br>
