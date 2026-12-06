@@ -408,7 +408,7 @@ $_SESSION['PRESTA']='SI';
           <style>.pp-VJKG6NKWJJWQ2{text-align:center;border:none;border-radius:0.50rem;min-width:22.625rem;padding:0 2rem;height:4.625rem;font-weight:800;background-color:
 	#ebb66f;color:#000000;font-family:"Helvetica Neue",Arial,sans-serif;font-size:1.3rem;line-height:1.25rem;cursor:pointer;}</style> 
 <form action="https://www.paypal.com/ncp/payment/VJKG6NKWJJWQ2" method="post" target="_top" style="display:inline-grid;justify-items:center;align-content:start;gap:0.5rem;">
-  <input class="pp-VJKG6NKWJJWQ2" type="submit" value="Dona ora, anche  pochi euro = grandi storie!" >
+  <input class="pp-VJKG6NKWJJWQ2" type="submit" value="Dona ora!" >
   
 </form>
        <!--     
