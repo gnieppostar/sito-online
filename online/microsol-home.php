@@ -134,7 +134,7 @@ $_SESSION['PRESTA']='SI';
            <button type="button" class="btn btn-info" data-toggle="tooltip" data-placement="top" data-html="true"
           title="1 Un piccolo imprenditore necessita finanziamento.>> 2 Insieme lo finanziamo. >>
           3 L'attività può realizzarsi. >> 4 L'investimento viene restituito: decidi se partecipare ad una nuova richiesta.
-          >>">Come funziona Micro Sol?</button>
+          ">Come funziona Micro Sol?</button>
          <br><br>
               
    <h5>
