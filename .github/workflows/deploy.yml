@@ -20,6 +20,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: List FTP document roots
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          for path in public_html httpdocs public_html/designieppo.it httpdocs/designieppo.it; do
+            echo "=== $path ==="
+            curl --ftp-ssl --insecure --silent --show-error \
+              --user "$FTP_USERNAME:$FTP_PASSWORD" \
+              --list-only "ftp://$FTP_SERVER/$path/" || true
+          done
+
       - name: Prepare PHP path probe
         id: php-probe
         run: |
