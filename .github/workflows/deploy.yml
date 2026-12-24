@@ -35,7 +35,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./online/
-          server-dir: ./httpdocs/wp-content/themes/microsol/
+          server-dir: ./wp-content/themes/microsol/
           dangerous-clean-slate: false
 
       - name: Clear deployed PHP opcache
@@ -53,7 +53,7 @@ jobs:
         run: |
           curl --ftp-ssl --insecure --silent --show-error \
             --user "$FTP_USERNAME:$FTP_PASSWORD" \
-            "ftp://$FTP_SERVER/httpdocs/wp-content/themes/microsol/microsol-personale.php" \
+            "ftp://$FTP_SERVER/wp-content/themes/microsol/microsol-personale.php" \
             --output /tmp/microsol-personale.php
           grep -F 'totale_inserito=(totale_inserito+' /tmp/microsol-personale.php
 
@@ -66,5 +66,5 @@ jobs:
         run: |
           curl --ftp-ssl --insecure --silent --show-error \
             --user "$FTP_USERNAME:$FTP_PASSWORD" \
-            --quote "DELE /httpdocs/wp-content/themes/microsol/clear-opcache.php" \
+            --quote "DELE /wp-content/themes/microsol/clear-opcache.php" \
             "ftp://$FTP_SERVER/"
