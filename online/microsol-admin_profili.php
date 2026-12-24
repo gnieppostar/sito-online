@@ -65,10 +65,20 @@ $msg_modifica_ok='';
 # Modifica profilo utente che eiste se esiste utente wordpress
 if ( $myoption === 'MU') {
     if ( $id_portafoglio ) {
-        $sqlstr  = 'UPDATE micro_portafoglio SET ';
-        $sqlstr .= 'nome="'.get_and_escape('nome').'", cognome="'.get_and_escape('cognome').'", ';
-        $sqlstr .= 'totale_inserito="'.get_and_escape('totale_inserito').'", ';
-        $sqlstr .= 'valcaricato="'.get_and_escape('valcaricato').'" WHERE id_portafoglio="'.$id_portafoglio.'"';
+        $nuovo_valcaricato = get_and_escape('valcaricato');
+        $sqlstr = $wpdb->prepare(
+            'UPDATE micro_portafoglio SET
+                nome = %s,
+                cognome = %s,
+                totale_inserito = GREATEST(totale_inserito, valcaricato, %f),
+                valcaricato = %f
+             WHERE id_portafoglio = %d',
+            get_and_escape('nome'),
+            get_and_escape('cognome'),
+            $nuovo_valcaricato,
+            $nuovo_valcaricato,
+            $id_portafoglio
+        );
     }
     $myresult = $wpdb->get_results($sqlstr);
     if ($wpdb->last_error) {

@@ -173,8 +173,8 @@ if ($myoption === 'RICARICA_PORTAFOGLIO') {
    # $myquery1 ="UPDATE micro_portafoglio SET valcaricato=(valcaricato+(SELECT importo_prestato FROM micro_prestito c WHERE c.id_prestito=".$id_prestito.")) WHERE id_portafoglio='".$id_portafoglio."'";
     
     
-    $myquery1 ="UPDATE micro_portafoglio SET valcaricato = (valcaricato + ".$rata."),
-                 totale_inserito = (totale_inserito + ".$rata.")
+    $myquery1 ="UPDATE micro_portafoglio SET totale_inserito = GREATEST(totale_inserito, valcaricato + ".$rata."),
+                 valcaricato = (valcaricato + ".$rata.")
                  WHERE id_portafoglio='".$id_portafoglio."'";
      $myresult = $wpdb->query($myquery1);
     if ($wpdb->last_error) {
