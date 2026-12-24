@@ -28,5 +28,5 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./online/
-          server-dir: ./public_html/wp-content/themes/microsol/
+          server-dir: ./httpdocs/wp-content/themes/microsol/
           dangerous-clean-slate: false
