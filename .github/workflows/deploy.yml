@@ -1,4 +1,4 @@
-name: Deploy microsol-home
+name: Deploy Microsol theme files
 
 on:
   workflow_dispatch:
@@ -8,6 +8,8 @@ on:
     paths:
       - ".github/workflows/deploy.yml"
       - "online/microsol-home.php"
+      - "online/microsol-admin_profili.php"
+      - "online/microsol-admin_prestiti.php"
       
 
 jobs:
