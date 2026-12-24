@@ -24,7 +24,7 @@ jobs:
         id: opcache
         run: |
           TOKEN="$(openssl rand -hex 16)"
-          printf '%s\n' "<?php if (filter_input(INPUT_GET, 'token') !== '$TOKEN') { http_response_code(403); exit; } if (function_exists('opcache_reset')) { opcache_reset(); } echo 'ok';" > online/clear-opcache.php
+          printf '%s\n' "<?php if (filter_input(INPUT_GET, 'token') !== '$TOKEN') { http_response_code(403); exit; } if (function_exists('opcache_reset')) { opcache_reset(); } echo __FILE__.'|'.getcwd();" > online/clear-opcache.php
           echo "token=$TOKEN" >> "$GITHUB_OUTPUT"
 
       - name: Create root theme directory
