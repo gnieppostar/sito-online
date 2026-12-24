@@ -20,6 +20,57 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Prepare temporary opcache reset endpoint
+        id: opcache
+        run: |
+          TOKEN="$(openssl rand -hex 16)"
+          printf '%s\n' "<?php if (filter_input(INPUT_GET, 'token') !== '$TOKEN') { http_response_code(403); exit; } if (function_exists('opcache_reset')) { opcache_reset(); } echo 'ok';" > online/clear-opcache.php
+          echo "token=$TOKEN" >> "$GITHUB_OUTPUT"
+
+      - name: Create root theme directory
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          curl --ftp-ssl --insecure --silent --show-error \
+            --user "$FTP_USERNAME:$FTP_PASSWORD" \
+            --quote "MKD /wp-content/themes" \
+            --quote "MKD /wp-content/themes/microsol" \
+            "ftp://$FTP_SERVER/" || true
+
+      - name: Deploy temporary opcache reset endpoint
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./online/
+          server-dir: ./wp-content/themes/microsol/
+          dangerous-clean-slate: false
+
+      - name: Clear root PHP opcache
+        continue-on-error: true
+        env:
+          SITE_URL: https://designieppo.it
+        run: |
+          curl --insecure --fail --silent --show-error \
+            "$SITE_URL/wp-content/themes/microsol/clear-opcache.php?token=${{ steps.opcache.outputs.token }}"
+
+      - name: Remove root opcache reset endpoint
+        if: always()
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          curl --ftp-ssl --insecure --silent --show-error \
+            --user "$FTP_USERNAME:$FTP_PASSWORD" \
+            --quote "DELE /wp-content/themes/microsol/clear-opcache.php" \
+            "ftp://$FTP_SERVER/" || true
+          rm -f online/clear-opcache.php
+
       - name: Deploy theme file via FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5                        
         with:
