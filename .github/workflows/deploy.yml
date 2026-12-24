@@ -93,6 +93,17 @@ jobs:
           server-dir: ./httpdocs/wp-content/themes/microsol/
           dangerous-clean-slate: false
 
+      - name: Deploy theme file to public_html
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./online/
+          server-dir: ./public_html/wp-content/themes/microsol/
+          dangerous-clean-slate: false
+
       - name: Verify deployed personal recharge query
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
@@ -120,6 +131,11 @@ jobs:
             --user "$FTP_USERNAME:$FTP_PASSWORD" \
             "ftp://$FTP_SERVER/httpdocs/wp-content/themes/microsol/microsol-admin_profili.php" \
             --output /tmp/microsol-admin_profili-httpdocs.php
-          grep -F 'totale_inserito = totale_inserito + GREATEST(0, %f - valcaricato)' /tmp/microsol-admin_profili-root.php
-          grep -F 'totale_inserito = totale_inserito + GREATEST(0, %f - valcaricato)' /tmp/microsol-admin_profili-httpdocs.php
+          curl --ftp-ssl --insecure --silent --show-error \
+            --user "$FTP_USERNAME:$FTP_PASSWORD" \
+            "ftp://$FTP_SERVER/public_html/wp-content/themes/microsol/microsol-admin_profili.php" \
+            --output /tmp/microsol-admin_profili-public_html.php
+          grep -F 'totale_inserito = totale_inserito + %f' /tmp/microsol-admin_profili-root.php
+          grep -F 'totale_inserito = totale_inserito + %f' /tmp/microsol-admin_profili-httpdocs.php
+          grep -F 'totale_inserito = totale_inserito + %f' /tmp/microsol-admin_profili-public_html.php
 

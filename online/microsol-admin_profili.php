@@ -70,8 +70,8 @@ if ( $myoption === 'MU') {
             'UPDATE micro_portafoglio SET
                 nome = %s,
                 cognome = %s,
-                totale_inserito = totale_inserito + GREATEST(0, %f - valcaricato),
-                valcaricato = %f
+                totale_inserito = totale_inserito + %f,
+                valcaricato = valcaricato + %f
              WHERE id_portafoglio = %d',
             get_and_escape('nome'),
             get_and_escape('cognome'),
@@ -349,7 +349,7 @@ $classcol_3='col-xs-0 col-sm-0 col-md-1 col-lg-1';
             </div>
 
             <div class="form-group" >
-            <label for="valcaricato">Importo disponibile in portafoglio</label>
+            <label for="valcaricato">Importo da aggiungere al portafoglio</label>
                     <input type="text" name="valcaricato" class="form-control" id="valcaricato" placeholder="Valore da caricare numerico" mytype='notrequired;number' onchange="epvalidata_input(this);" value="<?php echo $prestatori[0]->valcaricato ?>">
                     <span class="glyphicon glyphicon-ok form-control-feedback sr-only"></span>
             </div>
