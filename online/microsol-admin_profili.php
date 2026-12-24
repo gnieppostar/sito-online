@@ -83,12 +83,9 @@ if ( $myoption === 'MU') {
         microsol_error ($wpdb->last_error);
     }
 
-    $sqlstr = $wpdb->prepare(
-        'UPDATE micro_portafoglio SET totale_inserito = totale_inserito + %f
-         WHERE id_portafoglio = %d',
-        $ricarica,
-        $id_portafoglio
-    );
+    $sqlstr = 'UPDATE micro_portafoglio SET totale_inserito = totale_inserito + '
+        . floatval($ricarica)
+        . ' WHERE id_portafoglio = ' . intval($id_portafoglio);
     $myresult = $wpdb->query($sqlstr);
     if ($wpdb->last_error) {
         microsol_error ($wpdb->last_error);
