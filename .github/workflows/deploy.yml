@@ -79,7 +79,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./online/
-          server-dir: ./httpdocs/wp-content/themes/microsol/
+          server-dir: ./wp-content/themes/microsol/
           dangerous-clean-slate: false
 
       - name: Verify deployed personal recharge query
@@ -90,7 +90,7 @@ jobs:
         run: |
           curl --ftp-ssl --insecure --silent --show-error \
             --user "$FTP_USERNAME:$FTP_PASSWORD" \
-            "ftp://$FTP_SERVER/httpdocs/wp-content/themes/microsol/microsol-personale.php" \
+            "ftp://$FTP_SERVER/wp-content/themes/microsol/microsol-personale.php" \
             --output /tmp/microsol-personale.php
           grep -F 'totale_inserito=(totale_inserito+' /tmp/microsol-personale.php
           grep -F 'SELECT SUM(c.importo_prestato)' /tmp/microsol-personale.php
