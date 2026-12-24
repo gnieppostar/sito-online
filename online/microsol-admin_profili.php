@@ -70,7 +70,7 @@ if ( $myoption === 'MU') {
             'UPDATE micro_portafoglio SET
                 nome = %s,
                 cognome = %s,
-                totale_inserito = GREATEST(totale_inserito, valcaricato, %f),
+                totale_inserito = totale_inserito + GREATEST(0, %f - valcaricato),
                 valcaricato = %f
              WHERE id_portafoglio = %d',
             get_and_escape('nome'),
