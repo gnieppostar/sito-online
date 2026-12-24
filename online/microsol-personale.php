@@ -20,10 +20,12 @@ $debug=false;
 $myerror='';
 $myquery='';
 
-$myquery = 'UPDATE micro_portafoglio SET totale_inserito = GREATEST(
-    COALESCE(totale_inserito, 0),
-    COALESCE(valcaricato, 0)
-) WHERE id_portafoglio="'.$id_portafoglio.'"';
+$myquery = 'UPDATE micro_portafoglio p SET totale_inserito = GREATEST(
+    COALESCE(p.totale_inserito, 0),
+    COALESCE(p.valcaricato, 0)
+    + COALESCE((SELECT SUM(c.importo_prestato) FROM micro_prestito c WHERE c.id_portafoglio=p.id_portafoglio), 0)
+    - COALESCE((SELECT SUM(c.importo_reso) FROM micro_prestito c WHERE c.id_portafoglio=p.id_portafoglio), 0)
+) WHERE p.id_portafoglio="'.$id_portafoglio.'"';
 $wpdb->query($myquery);
 if ($wpdb->last_error) {
     microsol_error ($wpdb->last_error,'PERSONALE');
@@ -63,10 +65,12 @@ if ($myoption === 'FROMPAYPAL' || $myoption === 'RICARICA' ){
         microsol_error ($wpdb->last_error,'PERSONALE');
     }
 
-    $myquery = 'UPDATE micro_portafoglio SET totale_inserito = GREATEST(
-        COALESCE(totale_inserito, 0),
-        COALESCE(valcaricato, 0)
-    ) WHERE id_portafoglio="'.$id_portafoglio.'"';
+    $myquery = 'UPDATE micro_portafoglio p SET totale_inserito = GREATEST(
+        COALESCE(p.totale_inserito, 0),
+        COALESCE(p.valcaricato, 0)
+        + COALESCE((SELECT SUM(c.importo_prestato) FROM micro_prestito c WHERE c.id_portafoglio=p.id_portafoglio), 0)
+        - COALESCE((SELECT SUM(c.importo_reso) FROM micro_prestito c WHERE c.id_portafoglio=p.id_portafoglio), 0)
+    ) WHERE p.id_portafoglio="'.$id_portafoglio.'"';
     $wpdb->query($myquery);
     if ($wpdb->last_error) {
         microsol_error ($wpdb->last_error,'PERSONALE');
