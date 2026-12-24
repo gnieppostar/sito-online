@@ -114,6 +114,15 @@ if ( $myoption === 'NU') {
 
 # recupero potafoglio degli utenti
 if ( $myoption != 'NU') {
+    $myquery = 'UPDATE micro_portafoglio SET totale_inserito = GREATEST(
+        COALESCE(totale_inserito, 0),
+        COALESCE(valcaricato, 0)
+    )';
+    $wpdb->query($myquery);
+    if ($wpdb->last_error) {
+        microsol_error ($wpdb->last_error);
+    }
+
     $myquery = 'SELECT *, ';
     $myquery .= '(SELECT user_email FROM wp_users WHERE id=wp_iduser) as user_mail, ';
     $myquery .= '(SELECT user_nicename FROM wp_users WHERE id=wp_iduser) as wp_user, ';
