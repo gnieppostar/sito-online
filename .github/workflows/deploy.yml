@@ -10,6 +10,8 @@ on:
       - "online/microsol-home.php"
       - "online/microsol-admin_profili.php"
       - "online/microsol-admin_prestiti.php"
+      - "online/microsol-personale.php"
+      - "online/microsol-personale-en.php"
       
 
 jobs:
