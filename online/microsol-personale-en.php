@@ -62,6 +62,16 @@ if ($myoption === 'FROMPAYPAL' || $myoption === 'RICARICA' ){
     if ($wpdb->last_error) {
         microsol_error ($wpdb->last_error,'PERSONALE');
     }
+
+    $myquery = 'UPDATE micro_portafoglio SET totale_inserito = GREATEST(
+        COALESCE(totale_inserito, 0),
+        COALESCE(valcaricato, 0)
+    ) WHERE id_portafoglio="'.$id_portafoglio.'"';
+    $wpdb->query($myquery);
+    if ($wpdb->last_error) {
+        microsol_error ($wpdb->last_error,'PERSONALE');
+    }
+
     ep_admin_mail( '0', 'Un partecipante ha appena effettuato una ricarica', 'Personale' );
    
 }
