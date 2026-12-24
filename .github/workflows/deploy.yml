@@ -28,15 +28,15 @@ jobs:
           echo "token=$TOKEN" >> "$GITHUB_OUTPUT"
 
       - name: Deploy PHP path probe to httpdocs
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./online/
-          server-dir: ./httpdocs/wp-content/themes/microsol/
-          dangerous-clean-slate: false
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          curl --ftp-ssl --insecure --connect-timeout 30 --max-time 120 \
+            --silent --show-error --user "$FTP_USERNAME:$FTP_PASSWORD" \
+            --upload-file online/php-path-probe.php \
+            "ftp://$FTP_SERVER/httpdocs/wp-content/themes/microsol/php-path-probe.php"
 
       - name: Call httpdocs PHP path probe
         env:
@@ -46,15 +46,15 @@ jobs:
             "$SITE_URL/wp-content/themes/microsol/php-path-probe.php?token=${{ steps.php-probe.outputs.token }}"
 
       - name: Deploy PHP path probe to public_html
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./online/
-          server-dir: ./public_html/wp-content/themes/microsol/
-          dangerous-clean-slate: false
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          curl --ftp-ssl --insecure --connect-timeout 30 --max-time 120 \
+            --silent --show-error --user "$FTP_USERNAME:$FTP_PASSWORD" \
+            --upload-file online/php-path-probe.php \
+            "ftp://$FTP_SERVER/public_html/wp-content/themes/microsol/php-path-probe.php"
 
       - name: Call public_html PHP path probe
         env:
