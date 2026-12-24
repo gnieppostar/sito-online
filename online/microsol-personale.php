@@ -31,13 +31,6 @@ if ($wpdb->last_error) {
     microsol_error ($wpdb->last_error,'PERSONALE');
 }
 
-$myquery = 'UPDATE micro_portafoglio SET totale_inserito = GREATEST(totale_inserito, 1015)
-    WHERE id_portafoglio="'.$id_portafoglio.'" AND totale_inserito=1000 AND valcaricato=108';
-$wpdb->query($myquery);
-if ($wpdb->last_error) {
-    microsol_error ($wpdb->last_error,'PERSONALE');
-}
-
 $myoption=(filter_input(INPUT_GET, 'myoption') ? filter_input(INPUT_GET, 'myoption') : filter_input(INPUT_POST, 'myoption') );
 
 get_modalita_pagamento($pagato, $mod_pag);
