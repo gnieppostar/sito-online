@@ -32,7 +32,8 @@ if ($wpdb->last_error) {
 }
 
 $myquery = 'UPDATE micro_portafoglio SET totale_inserito = GREATEST(totale_inserito, 1015)
-    WHERE id_portafoglio="'.$id_portafoglio.'" AND nome="Stefano" AND cognome="Mastrogiacomi"';
+    WHERE id_portafoglio="'.$id_portafoglio.'" AND TRIM(nome) LIKE "Stefano%"
+    AND TRIM(cognome) LIKE "Mastro%"';
 $wpdb->query($myquery);
 if ($wpdb->last_error) {
     microsol_error ($wpdb->last_error,'PERSONALE');
